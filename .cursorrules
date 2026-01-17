@@ -1,0 +1,189 @@
+# Cursor Rules for Node.js and Next.js Applications
+
+## Code Documentation Requirements
+
+### JSDoc Documentation
+- **ALL** functions, classes, methods, and exported modules MUST be documented using JSDoc syntax
+- Include parameter descriptions with `@param {type} name - description`
+- Include return type descriptions with `@returns {type} - description`
+- Include `@throws` for functions that may throw errors
+- Include `@example` for complex functions
+- Document all TypeScript interfaces and types
+- Document React components with props descriptions
+
+Example:
+```typescript
+/**
+ * Fetches user data from the API
+ * @param {string} userId - The unique identifier for the user
+ * @param {RequestOptions} options - Optional request configuration
+ * @returns {Promise<User>} A promise that resolves to the user object
+ * @throws {Error} Throws an error if the user is not found
+ * @example
+ * const user = await fetchUser('123', { timeout: 5000 });
+ */
+async function fetchUser(userId: string, options?: RequestOptions): Promise<User> {
+  // implementation
+}
+```
+
+## Testing Requirements
+
+### Test Coverage
+- **Minimum test coverage: 80%** for all code
+- All business logic functions must have unit tests
+- All API routes must have integration tests
+- React components must have component tests
+- Use Jest as the testing framework
+- Use React Testing Library for component tests
+- Coverage reports must be generated and reviewed before merging
+
+### Test File Structure
+- Unit tests: `__tests__/` directory or `*.test.ts`/`*.test.tsx` files
+- Integration tests: `__tests__/integration/` directory
+- Test utilities: `__tests__/utils/` directory
+- Mock data: `__tests__/fixtures/` directory
+
+## Documentation Requirements
+
+### README.md
+- **MUST exist** in the project root
+- **MUST include** the following sections:
+  - Project description
+  - Prerequisites (Node.js version, dependencies, etc.)
+  - **How to clone** the repository
+  - **How to build** the application
+  - **How to run** the application (development and production)
+  - Environment variables setup
+  - Testing instructions
+  - Contributing guidelines
+
+### Workflow Documentation
+- **MUST include** Mermaid diagrams for all workflows
+- Create workflow documentation in `docs/` directory
+- Document:
+  - Application architecture
+  - Data flow diagrams
+  - API request/response flows
+  - Authentication flows
+  - Database schemas and relationships
+  - Deployment workflows
+  - CI/CD pipelines
+
+Example Mermaid diagram structure:
+```markdown
+## User Authentication Flow
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Frontend
+    participant API
+    participant Database
+    
+    User->>Frontend: Login Request
+    Frontend->>API: POST /auth/login
+    API->>Database: Verify Credentials
+    Database-->>API: User Data
+    API-->>Frontend: JWT Token
+    Frontend-->>User: Authenticated
+```
+```
+
+## Code Quality Standards
+
+### Node.js Best Practices
+- Use async/await instead of callbacks
+- Handle errors properly with try-catch blocks
+- Use environment variables for configuration
+- Implement proper logging (use structured logging)
+- Follow RESTful API conventions
+- Use middleware for cross-cutting concerns
+- Implement proper error handling middleware
+
+### Next.js Best Practices
+- Use Server Components by default, Client Components when needed
+- Implement proper loading states and error boundaries
+- Use Next.js Image component for images
+- Implement proper SEO with metadata
+- Use TypeScript for type safety
+- Follow Next.js file-based routing conventions
+- Use App Router patterns (not Pages Router)
+- Implement proper caching strategies
+
+### TypeScript Standards
+- Use strict mode in tsconfig.json
+- Define interfaces for all data structures
+- Avoid `any` type - use `unknown` if type is truly unknown
+- Use type guards for runtime type checking
+- Export types and interfaces from dedicated files
+
+### React/Next.js Component Standards
+- Use functional components with hooks
+- Keep components small and focused (single responsibility)
+- Extract reusable logic into custom hooks
+- Use proper prop types with TypeScript interfaces
+- Implement proper error boundaries
+- Use React.memo for performance optimization when needed
+
+## File Organization
+
+### Directory Structure
+```
+src/
+  app/              # Next.js App Router pages
+  components/       # Reusable React components
+  lib/             # Utility functions and helpers
+  hooks/           # Custom React hooks
+  types/           # TypeScript type definitions
+  services/        # API services and external integrations
+  middleware/      # Next.js middleware
+  utils/           # Utility functions
+__tests__/         # Test files
+docs/              # Documentation with Mermaid diagrams
+public/            # Static assets
+```
+
+## Git and Version Control
+
+### Commit Messages
+- Use conventional commit format
+- Include ticket/issue number if applicable
+- Write clear, descriptive commit messages
+
+### Branch Strategy
+- Use feature branches for new features
+- Keep main/master branch stable
+- Require pull requests for code review
+
+## Security Requirements
+
+- Never commit secrets or API keys
+- Use environment variables for sensitive data
+- Validate and sanitize all user inputs
+- Implement proper authentication and authorization
+- Use HTTPS in production
+- Keep dependencies up to date
+
+## Performance Requirements
+
+- Optimize images and assets
+- Implement proper caching strategies
+- Use code splitting and lazy loading
+- Monitor bundle size
+- Optimize database queries
+- Implement proper pagination for large datasets
+
+## Accessibility Requirements
+
+- Use semantic HTML
+- Include proper ARIA labels
+- Ensure keyboard navigation works
+- Maintain proper color contrast
+- Test with screen readers
+
+## Environment Setup
+
+- Provide `.env.example` file with all required environment variables
+- Document all environment variables in README.md
+- Use different configurations for development, staging, and production
